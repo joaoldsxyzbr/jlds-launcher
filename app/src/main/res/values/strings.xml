@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">JLDS Launcher</string>
+    <string name="open_drawer">Abrir gaveta de apps</string>
+    <string name="app_drawer_title">Gaveta de apps</string>
 </resources>

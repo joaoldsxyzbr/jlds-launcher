@@ -122,14 +122,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-snapshot-save -no-boot-anim -gpu swiftshader_indirect -noaudio -no-window -accel on
-          script: |
-            set +e
-            gradle connectedDebugAndroidTest --stacktrace --console=plain > gradle-instrumented.log 2>&1
-            status=$?
-            set -e
-            grep -Ei '(^e: |^error:|failure:|what went wrong|execution failed|unresolved reference|could not|exception|assertion|FAILED|[1-9][0-9]* failed)' gradle-instrumented.log | head -n 30 | sed 's/^/::error::/' || true
-            tail -n 60 gradle-instrumented.log
-            exit "$status"
+          script: bash .github/scripts/run-instrumented-tests.sh
 
       - name: Publish instrumented reports
         if: always()

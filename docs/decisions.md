@@ -10,7 +10,8 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 
 ## Compilação
 
-- AGP 9.5.3, Gradle 9.6.0, JDK 17, Build Tools 36.0.0, `compileSdk 37` e `targetSdk 37`. A tabela oficial de compatibilidade define Gradle 9.6.0, JDK 17 e API máxima 37 para AGP 9.5. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin))
+- AGP 9.5.3, Gradle 9.6.0, JDK 17 e Build Tools 36.0.0. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin))
+- `compileSdk 36` e `targetSdk 36` nesta etapa. O AGP suporta até API 37, mas o runner não encontrou `platforms;android-37`; a página de plataformas lista API 36 como a versão estável mais recente. ([SDK Platform](https://developer.android.com/studio/releases/platforms.html))
 - `minSdk 26`, pendente de confirmação do aparelho de teste.
 - Kotlin 2.2.10 pelo suporte integrado do AGP 9.5. O plugin `org.jetbrains.kotlin.android` não será aplicado, pois o suporte integrado já está ativo por padrão. ([Migração para Kotlin integrado](https://developer.android.com/build/migrate-to-built-in-kotlin))
 - Plugin Compose 2.2.10, acompanhando a versão do Kotlin.

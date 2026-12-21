@@ -53,7 +53,15 @@ jobs:
           cache-provider: basic
 
       - name: Run unit tests, lint and assemble
-        run: gradle testDebugUnitTest lintDebug assembleDebug --stacktrace
+        shell: bash
+        run: |
+          set +e
+          gradle testDebugUnitTest lintDebug assembleDebug --console=plain > gradle-test.log 2>&1
+          status=$?
+          set -e
+          grep -Ei '(^e: |^error:|failure:|what went wrong|execution failed|unresolved reference|could not|failed to find package|requires libraries)' gradle-test.log | head -n 30 | sed 's/^/::error::/' || true
+          tail -n 40 gradle-test.log
+          exit "$status"
 
       - name: Publish debug APK
         uses: actions/upload-artifact@v7.0.2

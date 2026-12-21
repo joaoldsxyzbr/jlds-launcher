@@ -12,7 +12,7 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 
 - AGP 9.5.3, Gradle 9.6.0, JDK 17 e Build Tools 36.0.0. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin))
 - `compileSdk 37.2`, com `minorApiLevel = 2`, e `targetSdk 36`. Compose 1.13 exige compilação com API 37.1, e as versões atuais de Core e Lifecycle exigem API 37. A documentação oficial permite compilar e definir o alvo em APIs diferentes. O AGP 9.5.3 supera o mínimo 9.4.0 exigido para API 37.2. ([Configuração de build](https://developer.android.com/build)) ([Compose November 2026](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)) ([Compatibilidade por API](https://developer.android.com/build/releases/about-agp))
-- A tentativa anterior com `platforms;android-37` falhou. A CI usará `platforms;android-37.2` e registrará os pacotes API 37 disponíveis; a próxima execução validará o nome do pacote e a compilação.
+- A tentativa anterior com `platforms;android-37` falhou. A CI usa `platforms;android-37.2`; a execução 13 validou a instalação, a compilação e o fluxo completo.
 - `minSdk 26`, pendente de confirmação do aparelho de teste.
 - Kotlin 2.2.10 pelo suporte integrado do AGP 9.5. O plugin `org.jetbrains.kotlin.android` não será aplicado, pois o suporte integrado já está ativo por padrão. ([Migração para Kotlin integrado](https://developer.android.com/build/migrate-to-built-in-kotlin))
 - Plugin Compose 2.2.10, acompanhando a versão do Kotlin.
@@ -23,9 +23,11 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 
 ## Testes e CI
 
-O desenvolvimento seguirá vermelho, verde e refatoração. A primeira execução parou em `checkDebugAarMetadata` antes de compilar os testes, porque as dependências exigem API 37 ou 37.1 e o projeto usava API 36. O RED pela ausência das classes de produção ainda precisa ser observado depois da correção de compilação. Os commits seguintes implementam o mínimo para fazer os testes passarem.
+O desenvolvimento seguiu vermelho, verde e refatoração. A execução 6 parou em `checkDebugAarMetadata` porque as dependências exigem API 37 ou 37.1 e o projeto usava API 36. A execução 8 confirmou o RED dos testes unitários pela ausência das classes de núcleo; o job de testes da execução 9 validou o GREEN com testes unitários, lint e geração do APK. A execução 10 confirmou o RED dos testes instrumentados pela ausência das classes de produção.
 
-A CI executa testes unitários, lint, `assembleDebug` e testes instrumentados em emulador. O APK e os relatórios ficam nos artifacts da execução.
+A CI executa testes unitários, lint, `assembleDebug`, compilação dos testes instrumentados e testes no emulador. O APK e os relatórios ficam nos artifacts da execução. A execução 13 concluíu todo o fluxo com sucesso em 7 min 53 s.
+
+O job instrumentado libera o KVM antes de iniciar o emulador, como recomendado pela documentação do executor. ([Android Emulator Runner](https://github.com/reactivecircus/android-emulator-runner/blob/v2.38.0/README.md)) O script `.github/scripts/run-instrumented-tests.sh` preserva o código de saída do Gradle e publica erros como anotações. Ele ficou em arquivo porque a execução 12 mostrou que o action executa cada linha inline separadamente, sem preservar variáveis entre elas. Naquela execução, o emulador inicializou em aproximadamente 39 s e os testes instrumentados terminaram com `BUILD SUCCESSFUL`; a falha foi somente no script de log. Testes locais com Gradle simulado validaram os retornos 0 e 42 e a ausência de falso erro para `0 failed`.
 
 As actions usam tags exatas. O cache do Gradle usa o provider básico, sem serviço proprietário. ([Gradle Actions](https://github.com/gradle/actions/releases))
 

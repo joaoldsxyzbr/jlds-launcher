@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          gradle testDebugUnitTest lintDebug assembleDebug --console=plain > gradle-test.log 2>&1
+          gradle testDebugUnitTest lintDebug assembleDebug compileDebugAndroidTestKotlin --console=plain > gradle-test.log 2>&1
           status=$?
           set -e
           grep -Ei '(^e: |^error:|failure:|what went wrong|execution failed|unresolved reference|could not|failed to find package|requires libraries)' gradle-test.log | head -n 30 | sed 's/^/::error::/' || true

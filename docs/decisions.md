@@ -27,7 +27,7 @@ A CI executa testes unitários, lint, `assembleDebug` e testes instrumentados em
 
 As actions usam tags exatas. O cache do Gradle usa o provider básico, sem serviço proprietário. ([Gradle Actions](https://github.com/gradle/actions/releases))
 
-O workflow manual `bootstrap-wrapper.yml` gera e versiona `gradlew`, `gradlew.bat` e os arquivos do wrapper na branch selecionada. Ele não será executado em `main` nesta etapa.
+O job manual `wrapper` em `ci.yml` gera e versiona `gradlew`, `gradlew.bat` e os arquivos do wrapper na branch selecionada. Ele só executa quando a opção `bootstrap_wrapper` é marcada; não será executado em `main` nesta etapa.
 
 ## Privacidade
 

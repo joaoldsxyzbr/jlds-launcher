@@ -1,6 +1,6 @@
 # Especificação do Launcher Android v1
 
-Status: aprovada em 21/12/2026, com revisão técnica para Compose
+Status: aprovada em 21/12/2026, com revisões técnicas para Compose e API 36
 Data: 21/12/2026
 
 ## 1. Resumo executivo
@@ -35,7 +35,7 @@ Não objetivos da v1:
 
 - Linguagem e interface: Kotlin nativo, Jetpack Compose, ViewModel, StateFlow e corrotinas. RecyclerView está em manutenção e a documentação recomenda Compose para novas interfaces. ([RecyclerView](https://developer.android.com/jetpack/androidx/releases/recyclerview))
 - Dados locais: Room para favoritos, barra inferior (dock) e pastas; preferências simples para configurações.
-- Compatibilidade: `minSdk 26` (Android 8.0), sujeito à confirmação do aparelho; `compileSdk 37`, `targetSdk 37`, AGP 9.5.3, Gradle 9.6.0 e JDK 17. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin))
+- Compatibilidade: `minSdk 26` (Android 8.0), sujeito à confirmação do aparelho; `compileSdk 36`, `targetSdk 36`, AGP 9.5.3, Gradle 9.6.0 e JDK 17. A API 36 foi adotada porque o runner não ofereceu `platforms;android-37`; a página de plataformas lista API 36 como a versão estável mais recente. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin)) ([SDK Platform](https://developer.android.com/studio/releases/platforms.html))
 - Lista de apps: `LauncherApps` e declaração mínima de visibilidade no `AndroidManifest.xml`. A atividade principal terá as categorias `HOME` e `DEFAULT`, padrão exigido para um app de tela inicial. ([Guia de dispositivos Android](https://developer.android.com/work/dpc/dedicated-devices/cookbook))
 - Privacidade: evitar `QUERY_ALL_PACKAGES` e usar `<queries>` com a assinatura de intent necessária. A documentação recomenda a menor visibilidade possível. ([Visibilidade de pacotes](https://developer.android.com/training/package-visibility/declaring))
 - Fluidez: ícones carregados fora da thread principal, cache com limite, ícones temporários e listas preguiçosas com chaves estáveis. Quadros de 60 fps dispõem de aproximadamente 16 ms; a meta será medida, não presumida. ([Android Developers](https://developer.android.com/topic/performance/issues/render))

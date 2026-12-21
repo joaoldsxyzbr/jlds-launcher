@@ -7,7 +7,7 @@ Status: v1 em desenvolvimento na branch `feat/launcher-v1`. A fluidez ainda prec
 ## Requisitos
 
 - JDK 17.
-- Android SDK 36.
+- Android SDK Platform 37.2 para compilar; `targetSdk` permanece em 36.
 - Android SDK Build Tools 36.0.0.
 - Gradle 9.6.0. O wrapper será versionado pelo fluxo manual de CI.
 

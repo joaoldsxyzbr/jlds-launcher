@@ -43,7 +43,8 @@ jobs:
           set +o pipefail
           yes | sdkmanager --licenses > /dev/null
           set -o pipefail
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --list | grep 'platforms;android-37' || true
+          sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;36.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.0
@@ -84,7 +85,8 @@ jobs:
           set +o pipefail
           yes | sdkmanager --licenses > /dev/null
           set -o pipefail
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --list | grep 'platforms;android-37' || true
+          sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;36.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.0
@@ -138,7 +140,8 @@ jobs:
           set +o pipefail
           yes | sdkmanager --licenses > /dev/null
           set -o pipefail
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --list | grep 'platforms;android-37' || true
+          sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;36.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.0

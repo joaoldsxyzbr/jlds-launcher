@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "br.joaoldsxyz.jldslauncher"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildToolsVersion = "36.0.0"
 
     defaultConfig {

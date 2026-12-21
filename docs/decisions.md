@@ -11,7 +11,8 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 ## Compilação
 
 - AGP 9.5.3, Gradle 9.6.0, JDK 17 e Build Tools 36.0.0. ([Compatibilidade do AGP](https://developer.android.com/build/releases/gradle-plugin))
-- `compileSdk 36` e `targetSdk 36` nesta etapa. O AGP suporta até API 37, mas o runner não encontrou `platforms;android-37`; a página de plataformas lista API 36 como a versão estável mais recente. ([SDK Platform](https://developer.android.com/studio/releases/platforms.html))
+- `compileSdk 37.2`, com `minorApiLevel = 2`, e `targetSdk 36`. Compose 1.13 exige compilação com API 37.1, e as versões atuais de Core e Lifecycle exigem API 37. A documentação oficial permite compilar e definir o alvo em APIs diferentes. O AGP 9.5.3 supera o mínimo 9.4.0 exigido para API 37.2. ([Configuração de build](https://developer.android.com/build)) ([Compose November 2026](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)) ([Compatibilidade por API](https://developer.android.com/build/releases/about-agp))
+- A tentativa anterior com `platforms;android-37` falhou. A CI usará `platforms;android-37.2` e registrará os pacotes API 37 disponíveis; a próxima execução validará o nome do pacote e a compilação.
 - `minSdk 26`, pendente de confirmação do aparelho de teste.
 - Kotlin 2.2.10 pelo suporte integrado do AGP 9.5. O plugin `org.jetbrains.kotlin.android` não será aplicado, pois o suporte integrado já está ativo por padrão. ([Migração para Kotlin integrado](https://developer.android.com/build/migrate-to-built-in-kotlin))
 - Plugin Compose 2.2.10, acompanhando a versão do Kotlin.
@@ -22,7 +23,7 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 
 ## Testes e CI
 
-O desenvolvimento seguirá vermelho, verde e refatoração. O primeiro commit contém configuração e testes, sem as classes de produção; a CI deve falhar pela ausência dessas classes. Os commits seguintes implementam o mínimo para fazer os testes passarem.
+O desenvolvimento seguirá vermelho, verde e refatoração. A primeira execução parou em `checkDebugAarMetadata` antes de compilar os testes, porque as dependências exigem API 37 ou 37.1 e o projeto usava API 36. O RED pela ausência das classes de produção ainda precisa ser observado depois da correção de compilação. Os commits seguintes implementam o mínimo para fazer os testes passarem.
 
 A CI executa testes unitários, lint, `assembleDebug` e testes instrumentados em emulador. O APK e os relatórios ficam nos artifacts da execução.
 

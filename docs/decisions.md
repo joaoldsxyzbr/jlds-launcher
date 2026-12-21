@@ -33,6 +33,12 @@ As actions usam tags exatas. O cache do Gradle usa o provider básico, sem servi
 
 O job manual `wrapper` em `ci.yml` gera e versiona `gradlew`, `gradlew.bat` e os arquivos do wrapper na branch selecionada. Ele só executa quando a opção `bootstrap_wrapper` é marcada; não será executado em `main` nesta etapa.
 
+## Pré-release v0.0.1
+
+O job `release` publica a v0.0.1 somente em um push para `feat/launcher-v1` cujo commit contenha o marcador `[release v0.0.1]`, e somente depois do sucesso do job instrumentado. Ele baixa o APK da mesma execução com `actions/download-artifact` v8.0.2. ([Releases do action](https://github.com/actions/download-artifact/releases))
+
+O script `.github/scripts/publish-release.sh` valida a versão, o APK, o commit e as notas, recusa uma release existente e publica como pré-release no SHA validado. Testes locais com GitHub CLI simulado cobriram versão inválida, APK ausente, commit inválido, release duplicada, falha de publicação e integridade do anexo. Não há assinatura de produção, publicação em loja ou merge em `main`.
+
 ## Privacidade
 
 O app não declarará permissão de internet, anúncios ou telemetria. A visibilidade de pacotes usará `<queries>` com a intent de apps iniciáveis e será validada antes de considerar qualquer permissão ampla. ([Visibilidade de pacotes](https://developer.android.com/training/package-visibility/declaring))

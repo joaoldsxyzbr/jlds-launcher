@@ -25,7 +25,7 @@ As listas usarão chaves estáveis, estado mínimo por item e carregamento assí
 
 O desenvolvimento seguiu vermelho, verde e refatoração. A execução 6 parou em `checkDebugAarMetadata` porque as dependências exigem API 37 ou 37.1 e o projeto usava API 36. A execução 8 confirmou o RED dos testes unitários pela ausência das classes de núcleo; o job de testes da execução 9 validou o GREEN com testes unitários, lint e geração do APK. A execução 10 confirmou o RED dos testes instrumentados pela ausência das classes de produção.
 
-A CI executa testes unitários, lint, `assembleDebug`, compilação dos testes instrumentados e testes no emulador. O APK e os relatórios ficam nos artifacts da execução. A execução 13 concluíu todo o fluxo com sucesso em 7 min 53 s.
+A CI executa testes unitários, lint, `assembleDebug`, compilação dos testes instrumentados e testes no emulador. O APK e os relatórios ficam nos artifacts da execução. A execução 13 concluiu todo o fluxo com sucesso em 7 min 53 s.
 
 O job instrumentado libera o KVM antes de iniciar o emulador, como recomendado pela documentação do executor. ([Android Emulator Runner](https://github.com/reactivecircus/android-emulator-runner/blob/v2.38.0/README.md)) O script `.github/scripts/run-instrumented-tests.sh` preserva o código de saída do Gradle e publica erros como anotações. Ele ficou em arquivo porque a execução 12 mostrou que o action executa cada linha inline separadamente, sem preservar variáveis entre elas. Naquela execução, o emulador inicializou em aproximadamente 39 s e os testes instrumentados terminaram com `BUILD SUCCESSFUL`; a falha foi somente no script de log. Testes locais com Gradle simulado validaram os retornos 0 e 42 e a ausência de falso erro para `0 failed`.
 
@@ -38,6 +38,8 @@ O job manual `wrapper` em `ci.yml` gera e versiona `gradlew`, `gradlew.bat` e os
 O job `release` publica a v0.0.1 somente em um push para `feat/launcher-v1` cujo commit contenha o marcador `[release v0.0.1]`, e somente depois do sucesso do job instrumentado. Ele baixa o APK da mesma execução com `actions/download-artifact` v8.0.2. ([Releases do action](https://github.com/actions/download-artifact/releases))
 
 O script `.github/scripts/publish-release.sh` valida a versão, o APK, o commit e as notas, recusa uma release existente e publica como pré-release no SHA validado. Testes locais com GitHub CLI simulado cobriram versão inválida, APK ausente, commit inválido, release duplicada, falha de publicação e integridade do anexo. Não há assinatura de produção, publicação em loja ou merge em `main`.
+
+A execução 14 concluiu todo o fluxo com sucesso em 8 min 1 s e publicou a [v0.0.1](https://github.com/joaoldsxyzbr/jlds-launcher/releases/tag/v0.0.1) em 21/12/2026. A tag aponta para o commit `673e6893a03df0b176829e226d86cbc50e5e047d`. O anexo `jlds-launcher-v0.0.1-debug.apk` tem 13,7 MB e SHA-256 `055c18c85292eb94979fadcd22b97a55c16ab038b5954b2057fe75e9e9e23780`.
 
 ## Privacidade
 
